@@ -132,7 +132,11 @@ const mapAccountStatus = (status: 'Y' | 'N' | 'S'): 'active' | 'inactive' | 'sus
     }
 };
 
-const mapRole = (role: string): UserRole => {
+/**
+ * Rol del API → rol del portal. Un rol que el portal no conoce (o vacío) solo cae en PROVEEDOR si el usuario es
+ * proveedor; un interno queda SIN_ROL y no ve ningún módulo (antes veía Procesos de compra como si fuera proveedor).
+ */
+const mapRole = (role: string | null | undefined, roleType: RoleType): UserRole => {
     const roleMap: Record<string, UserRole> = {
         'admin': UserRole.ADMIN,
         'proveedor': UserRole.PROVEEDOR,
@@ -145,7 +149,9 @@ const mapRole = (role: string): UserRole => {
         'seguridad': UserRole.SEGURIDAD,
         'planeamiento': UserRole.PLANEAMIENTO
     };
-    return roleMap[role.toLowerCase()] || UserRole.PROVEEDOR;
+    const mapped = roleMap[(role ?? '').trim().toLowerCase()];
+    if (mapped) return mapped;
+    return roleType === 'provider' ? UserRole.PROVEEDOR : UserRole.SIN_ROL;
 };
 
 const mapSettings = (settings: ApiSetting[]): Record<string, boolean> => {
@@ -167,7 +173,7 @@ const sanitizeUser = (data: ApiLoginResponseData): PortalUser => {
         firstName,
         lastName,
         fullName: data.nombre,
-        role: mapRole(data.role),
+        role: mapRole(data.role, data.role_type),
         roleType: data.role_type,
         avatar: data.avatar || undefined,
         accountStatus: mapAccountStatus(data.account_status),

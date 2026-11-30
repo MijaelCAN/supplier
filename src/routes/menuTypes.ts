@@ -10,7 +10,9 @@ export enum UserRole {
     CALIDAD = 'calidad',
     ALMACEN = 'almacen',
     SEGURIDAD = 'seguridad',
-    PLANEAMIENTO = 'planeamiento'
+    PLANEAMIENTO = 'planeamiento',
+    /** Usuario interno cuyo rol en SAP no reconoce el portal: no ve ningún módulo */
+    SIN_ROL = 'sin_rol'
 }
 
 /** Quién puede entrar a Partes de Ingreso: menú, ruta y enlaces desde la cita */
