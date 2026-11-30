@@ -38,6 +38,7 @@ const ROL_LABEL: Record<string, string> = {
     [UserRole.SEGURIDAD]: 'Seguridad',
     [UserRole.PLANEAMIENTO]: 'Planeamiento',
     [UserRole.SOLICITANTE]: 'Solicitante',
+    [UserRole.COMEX]: 'Comex',
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

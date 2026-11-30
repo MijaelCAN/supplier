@@ -4,6 +4,7 @@
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import { collection, getDocs, query, where, Timestamp, type QueryDocumentSnapshot } from 'firebase/firestore';
 import { db, firebaseApp } from '@/lib/firebase';
+import { rewriteRequestUrlToCurrentBase } from '@/config/api';
 
 const COLLECTION = 'validacionesSunat';
 
@@ -124,12 +125,27 @@ export const validateInvoiceInSunat = async (
 
 const callGetXml = httpsCallable<{ name: string }, { xml: string }>(getFunctions(firebaseApp), 'obtenerXmlFactura');
 
+/** Los CDR y algunos emisores usan iso-8859-1 (igual que obtenerXmlFactura) */
+const decodeXml = (buffer: ArrayBuffer): string => {
+    const head = new TextDecoder('latin1').decode(buffer.slice(0, 200));
+    const declared = /encoding=["']([\w-]+)["']/i.exec(head)?.[1]?.toLowerCase();
+    const latin1 = declared && /^(iso-8859-1|latin1|windows-1252)$/.test(declared);
+    return new TextDecoder(latin1 ? 'latin1' : 'utf-8').decode(buffer);
+};
+
 /**
- * Contenido de un XML ya subido. El endpoint de archivos del API (/Citas/Photo?Name=...) no envía
- * cabeceras CORS, así que no se puede leer con fetch: lo descarga la Cloud Function obtenerXmlFactura.
+ * Contenido de un XML ya subido.
+ * - /api/S3?key=... (links actuales): envía CORS, se lee directo desde el navegador.
+ * - /Citas/Photo?Name=... (links antiguos): no envía CORS, lo descarga la Cloud Function obtenerXmlFactura.
  */
 export const fetchUploadedXml = async (url: string): Promise<string> => {
-    const name = new URL(url).searchParams.get('Name');
+    const parsed = new URL(url);
+    if (parsed.searchParams.get('key')) {
+        const response = await fetch(rewriteRequestUrlToCurrentBase(url));
+        if (!response.ok) throw new Error(`No se pudo descargar el XML (${response.status}).`);
+        return decodeXml(await response.arrayBuffer());
+    }
+    const name = parsed.searchParams.get('Name');
     if (!name) throw new Error('No se reconoce la ruta del XML.');
     const result = await callGetXml({ name });
     return result.data.xml;

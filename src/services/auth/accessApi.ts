@@ -22,6 +22,7 @@ export const ROLES_INTERNOS: UserRole[] = [
     UserRole.SEGURIDAD,
     UserRole.PLANEAMIENTO,
     UserRole.SOLICITANTE,
+    UserRole.COMEX,
     UserRole.ADMIN,
 ];
 
