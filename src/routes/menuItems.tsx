@@ -21,9 +21,10 @@ import {
     InformationCircleIcon,
     VideoCameraIcon,
     ExclamationTriangleIcon,
-    InboxArrowDownIcon
+    InboxArrowDownIcon,
+    TruckIcon
 } from "@heroicons/react/24/outline";
-import { MenuItem, PARTES_INGRESO_ROLES, UserRole } from "@/routes/menuTypes.ts";
+import { DESPACHO_ROLES, MenuItem, PARTES_INGRESO_ROLES, UserRole } from "@/routes/menuTypes.ts";
 import { CLAIMS_API_ENABLED } from "@/services/agenda/claimsApi";
 import { CalculatorIcon } from "@heroicons/react/16/solid";
 
@@ -205,6 +206,19 @@ export const menuItems: MenuItem[] = [
                 icon: <ScaleIcon className="h-4 w-4" />,
                 href: "/licitacion",
                 roles: [UserRole.ADMIN]
+            }
+        ]
+    },
+    {
+        title: "Proceso de despacho",
+        icon: <TruckIcon className="h-5 w-5" />,
+        roles: DESPACHO_ROLES,
+        items: [
+            {
+                title: "Despacho de exportaciones",
+                icon: <TruckIcon className="h-4 w-4" />,
+                href: "/despacho",
+                roles: DESPACHO_ROLES
             }
         ]
     },

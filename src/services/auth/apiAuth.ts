@@ -143,7 +143,8 @@ const mapRole = (role: string): UserRole => {
         'solicitante': UserRole.SOLICITANTE,
         'calidad': UserRole.CALIDAD,
         'seguridad': UserRole.SEGURIDAD,
-        'planeamiento': UserRole.PLANEAMIENTO
+        'planeamiento': UserRole.PLANEAMIENTO,
+        'comex': UserRole.COMEX
     };
     return roleMap[role.toLowerCase()] || UserRole.PROVEEDOR;
 };

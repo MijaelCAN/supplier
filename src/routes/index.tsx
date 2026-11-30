@@ -5,7 +5,7 @@ import RouteError from "@/components/RouteError";
 import Dashboard from "@/layouts/Dashboard";
 import NotFoundPage from "@/pages/NotFound";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import { PARTES_INGRESO_ROLES, UserRole } from "./menuTypes";
+import { DESPACHO_ROLES, PARTES_INGRESO_ROLES, UserRole } from "./menuTypes";
 import { Spinner } from "@heroui/react";
 
 // ── Lazy pages ────────────────────────────────────────────────────────────────
@@ -31,6 +31,7 @@ const ConfirmacionRheFe = lazy(() => import("@/pages/Finanzas/confirmacionRheFe"
 const ConsultaEnviosSunat = lazy(() => import("@/pages/Finanzas/consultaEnviosSunat")
 );
 const PartesIngresoPage = lazy(() => import("@/pages/PartesIngreso"));
+const DespachoPage = lazy(() => import("@/pages/Despacho"));
 
 // ── Fallback de carga ─────────────────────────────────────────────────────────
 const PageLoader = () => (
@@ -226,6 +227,14 @@ const routes: RouteObject[] = [
     element: (
       <ProtectedRoute requiredRoles={PARTES_INGRESO_ROLES}>
         <Lazy><PartesIngresoPage /></Lazy>
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/despacho",
+    element: (
+      <ProtectedRoute requiredRoles={DESPACHO_ROLES}>
+        <Lazy><DespachoPage /></Lazy>
       </ProtectedRoute>
     ),
   },

@@ -62,6 +62,7 @@ export const AREA_POR_ROL: Record<string, string> = {
     [UserRole.ALMACEN]: 'Almacén',
     [UserRole.SEGURIDAD]: 'Seguridad',
     [UserRole.PLANEAMIENTO]: 'Planeamiento',
+    [UserRole.COMEX]: 'Comex',
 };
 
 /**

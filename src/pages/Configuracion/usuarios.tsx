@@ -75,6 +75,7 @@ const ROLE_LABELS: Record<UserRole, { label: string; color: 'primary' | 'success
     [UserRole.ALMACEN]: { label: 'Almacén', color: 'warning' },
     [UserRole.SEGURIDAD]: { label: 'Seguridad', color: 'default' },
     [UserRole.PLANEAMIENTO]: { label: 'Planeamiento', color: 'primary' },
+    [UserRole.COMEX]: { label: 'Comex', color: 'secondary' },
 };
 
 const SETTINGS_CATALOG = [
@@ -141,6 +142,7 @@ const DEFAULT_SETTINGS_BY_ROLE: Record<UserRole, string[]> = {
     [UserRole.SOLICITANTE]: ['schedule_visits', 'view_visits', 'create_bids'],
     [UserRole.CALIDAD]: ['approve_quality', 'evaluate_providers'],
     [UserRole.PLANEAMIENTO]: ['view_visits', 'view_providers'],
+    [UserRole.COMEX]: [],
 };
 
 const inferRoleType = (role: UserRole): RoleType => (role === UserRole.PROVEEDOR ? 'provider' : 'internal');
