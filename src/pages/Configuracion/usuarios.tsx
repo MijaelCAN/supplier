@@ -76,6 +76,7 @@ const ROLE_LABELS: Record<UserRole, { label: string; color: 'primary' | 'success
     [UserRole.SEGURIDAD]: { label: 'Seguridad', color: 'default' },
     [UserRole.PLANEAMIENTO]: { label: 'Planeamiento', color: 'primary' },
     [UserRole.COMEX]: { label: 'Comex', color: 'secondary' },
+    [UserRole.SIN_ROL]: { label: 'Sin rol', color: 'default' },
 };
 
 const SETTINGS_CATALOG = [
@@ -143,6 +144,7 @@ const DEFAULT_SETTINGS_BY_ROLE: Record<UserRole, string[]> = {
     [UserRole.CALIDAD]: ['approve_quality', 'evaluate_providers'],
     [UserRole.PLANEAMIENTO]: ['view_visits', 'view_providers'],
     [UserRole.COMEX]: [],
+    [UserRole.SIN_ROL]: [],
 };
 
 const inferRoleType = (role: UserRole): RoleType => (role === UserRole.PROVEEDOR ? 'provider' : 'internal');
@@ -992,7 +994,7 @@ const UserManagement: React.FC = () => {
                                         handleRoleChange(role);
                                     }}
                                 >
-                                    {Object.entries(ROLE_LABELS).map(([key, value]) => (
+                                    {Object.entries(ROLE_LABELS).filter(([key]) => key !== UserRole.SIN_ROL).map(([key, value]) => (
                                         <SelectItem key={key}>
                                             {value.label}
                                         </SelectItem>

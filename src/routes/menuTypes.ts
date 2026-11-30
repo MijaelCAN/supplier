@@ -11,7 +11,9 @@ export enum UserRole {
     ALMACEN = 'almacen',
     SEGURIDAD = 'seguridad',
     PLANEAMIENTO = 'planeamiento',
-    COMEX = 'comex'
+    COMEX = 'comex',
+    /** Usuario interno cuyo rol en SAP no reconoce el portal: no ve ningún módulo */
+    SIN_ROL = 'sin_rol'
 }
 
 /**
