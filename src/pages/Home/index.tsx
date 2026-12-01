@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/store/authStore';
 import { UserRole } from '@/routes/menuTypes';
 import AdminHome from './AdminHome';
@@ -39,6 +40,9 @@ const Home = () => {
             return <CalidadHome />;
         case UserRole.PLANEAMIENTO:
             return <PlaneamientoHome />;
+        case UserRole.COMEX:
+            // COMEX solo usa el Proceso de despacho: entra directo
+            return <Navigate to="/despacho" replace />;
         default:
             // Default to UnauthorizedHome if role is not recognized
             return <UnauthorizedHome />;

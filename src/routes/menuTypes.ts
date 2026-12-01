@@ -10,8 +10,17 @@ export enum UserRole {
     CALIDAD = 'calidad',
     ALMACEN = 'almacen',
     SEGURIDAD = 'seguridad',
-    PLANEAMIENTO = 'planeamiento'
+    PLANEAMIENTO = 'planeamiento',
+    COMEX = 'comex',
+    /** Usuario interno cuyo rol en SAP no reconoce el portal: no ve ningún módulo */
+    SIN_ROL = 'sin_rol'
 }
+
+/**
+ * Proceso de despacho (TCK-000757): COMEX crea y cierra el despacho; Seguridad marca llegada, ingreso y salida;
+ * Almacén marca inicio y fin de estiba. El proveedor no ve el módulo.
+ */
+export const DESPACHO_ROLES: UserRole[] = [UserRole.ADMIN, UserRole.COMEX, UserRole.SEGURIDAD, UserRole.ALMACEN];
 
 /** Quién puede entrar a Partes de Ingreso: menú, ruta y enlaces desde la cita */
 export const PARTES_INGRESO_ROLES: UserRole[] = [UserRole.ADMIN, UserRole.CONTABILIDAD, UserRole.COMPRAS];
